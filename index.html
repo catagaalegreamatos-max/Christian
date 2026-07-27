@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sabnahis MindCare | Mental Well-being Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: local('Segoe UI'), local('Roboto'), sans-serif;
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: local('Segoe UI Bold'), local('Roboto Bold'), sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-overlay"></div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand-group">
+        <img 
+          src="https://tse4.mm.bing.net/th/id/OIP.H3oEPxVUKYx6y0vLUQ9g1gHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" 
+          alt="SNCHS Official Logo" 
+          class="school-logo"
+          onerror="this.style.display='none'"
+        />
+        <div class="logo-divider"></div>
+        <div class="logo-text">
+          <span class="portal-title">Sabnahis <strong>MindCare</strong></span>
+          <span class="portal-sub">Sablayan National Comprehensive High School</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#home" id="home-link">Home</a>
+        <button id="contrast-toggle" class="btn-secondary-sm" title="Toggle Accessibility Mode">👁️ Accessibility</button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero-section">
+    <div class="container fade-in">
+      <span class="badge">Sablayan National Comprehensive High School</span>
+      <h1>Your Safe, Confidential Space for Mental Wellness</h1>
+      <p>An AI-powered assessment tool designed to support Senior High School students with evidence-based insights and guidance.</p>
+      
+      <div class="disclaimer-box slide-up">
+        <span class="disclaimer-icon">🔒</span>
+        <p><strong>100% Confidential:</strong> This platform provides self-care guidance and early screening. It is not a clinical diagnostic tool or a replacement for professional therapy.</p>
+      </div>
+
+      <div id="returning-user-banner" class="return-banner hidden slide-up">
+        <p>Welcome back, <strong><span id="returning-user-name"></span></strong>! Your previous results are saved so you can track progress over time.</p>
+      </div>
+
+      <div class="optional-response hero-optional slide-up">
+        <label for="user-name">Name (optional):</label>
+        <input type="text" id="user-name" placeholder="Enter your name for future visits" />
+      </div>
+
+      <button id="start-btn" class="btn-primary-lg slide-up">Start Confidential Assessment</button>
+
+      <div class="optional-response hero-optional slide-up">
+        <label for="feel-description-hero">Describe what you feel (optional):</label>
+        <textarea id="feel-description-hero" name="feelDescriptionHero" rows="4" placeholder="Share any feelings or thoughts you want us to know..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section id="assessment-section" class="assessment-section hidden">
+    <div class="container card fade-in">
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <span id="step-counter" class="step-counter">Question 1 of 20</span>
+
+      <form id="assessment-form">
+        <div class="question-step active" data-step="1">
+          <h2>Over the past two weeks, how often have you felt overwhelmed by schoolwork or deadlines?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q1" value="0" required> Never</label>
+            <label><input type="radio" name="q1" value="1"> Sometimes</label>
+            <label><input type="radio" name="q1" value="2"> Often</label>
+            <label><input type="radio" name="q1" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="2">
+          <h2>How frequently do you feel anxious about your future or career after Senior High?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q2" value="0" required> Never</label>
+            <label><input type="radio" name="q2" value="1"> Sometimes</label>
+            <label><input type="radio" name="q2" value="2"> Often</label>
+            <label><input type="radio" name="q2" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="3">
+          <h2>How often do you find it hard to sleep or relax due to worries?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q3" value="0" required> Never</label>
+            <label><input type="radio" name="q3" value="1"> Sometimes</label>
+            <label><input type="radio" name="q3" value="2"> Often</label>
+            <label><input type="radio" name="q3" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="4">
+          <h2>How often do you feel sad, helpless, or disconnected from people?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q4" value="0" required> Never</label>
+            <label><input type="radio" name="q4" value="1"> Sometimes</label>
+            <label><input type="radio" name="q4" value="2"> Often</label>
+            <label><input type="radio" name="q4" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="5">
+          <h2>How often do you struggle to focus on lessons or tasks?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q5" value="0" required> Never</label>
+            <label><input type="radio" name="q5" value="1"> Sometimes</label>
+            <label><input type="radio" name="q5" value="2"> Often</label>
+            <label><input type="radio" name="q5" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="6">
+          <h2>How often do you get easily annoyed or angry without clear reason?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q6" value="0" required> Never</label>
+            <label><input type="radio" name="q6" value="1"> Sometimes</label>
+            <label><input type="radio" name="q6" value="2"> Often</label>
+            <label><input type="radio" name="q6" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="7">
+          <h2>How often have you lost interest in hobbies you used to enjoy?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q7" value="0" required> Never</label>
+            <label><input type="radio" name="q7" value="1"> Sometimes</label>
+            <label><input type="radio" name="q7" value="2"> Often</label>
+            <label><input type="radio" name="q7" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="8">
+          <h2>How often do you feel nervous or unable to control your worries?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q8" value="0" required> Never</label>
+            <label><input type="radio" name="q8" value="1"> Sometimes</label>
+            <label><input type="radio" name="q8" value="2"> Often</label>
+            <label><input type="radio" name="q8" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="9">
+          <h2>How often do you get headaches or stomachaches when stressed?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q9" value="0" required> Never</label>
+            <label><input type="radio" name="q9" value="1"> Sometimes</label>
+            <label><input type="radio" name="q9" value="2"> Often</label>
+            <label><input type="radio" name="q9" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="10">
+          <h2>How often do you feel you cannot cope or need help managing feelings?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q10" value="0" required> Never</label>
+            <label><input type="radio" name="q10" value="1"> Sometimes</label>
+            <label><input type="radio" name="q10" value="2"> Often</label>
+            <label><input type="radio" name="q10" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="11">
+          <h2>How often do you feel your appetite changes — eating much more or less than usual?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q11" value="0" required> Never</label>
+            <label><input type="radio" name="q11" value="1"> Sometimes</label>
+            <label><input type="radio" name="q11" value="2"> Often</label>
+            <label><input type="radio" name="q11" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="12">
+          <h2>How often do you feel tired or low on energy even after resting?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q12" value="0" required> Never</label>
+            <label><input type="radio" name="q12" value="1"> Sometimes</label>
+            <label><input type="radio" name="q12" value="2"> Often</label>
+            <label><input type="radio" name="q12" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="13">
+          <h2>How often do you feel you are a failure or have disappointed yourself/family?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q13" value="0" required> Never</label>
+            <label><input type="radio" name="q13" value="1"> Sometimes</label>
+            <label><input type="radio" name="q13" value="2"> Often</label>
+            <label><input type="radio" name="q13" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="14">
+          <h2>How often do you find yourself moving slowly or feeling restless?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q14" value="0" required> Never</label>
+            <label><input type="radio" name="q14" value="1"> Sometimes</label>
+            <label><input type="radio" name="q14" value="2"> Often</label>
+            <label><input type="radio" name="q14" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="15">
+          <h2>How often do you spend too much time on social media and feel worse afterward?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q15" value="0" required> Never</label>
+            <label><input type="radio" name="q15" value="1"> Sometimes</label>
+            <label><input type="radio" name="q15" value="2"> Often</label>
+            <label><input type="radio" name="q15" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="16">
+          <h2>How often do you worry about what others think of you?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q16" value="0" required> Never</label>
+            <label><input type="radio" name="q16" value="1"> Sometimes</label>
+            <label><input type="radio" name="q16" value="2"> Often</label>
+            <label><input type="radio" name="q16" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="17">
+          <h2>How often do you avoid people or activities you used to join?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q17" value="0" required> Never</label>
+            <label><input type="radio" name="q17" value="1"> Sometimes</label>
+            <label><input type="radio" name="q17" value="2"> Often</label>
+            <label><input type="radio" name="q17" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="18">
+          <h2>How often do you feel you have too many responsibilities to handle?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q18" value="0" required> Never</label>
+            <label><input type="radio" name="q18" value="1"> Sometimes</label>
+            <label><input type="radio" name="q18" value="2"> Often</label>
+            <label><input type="radio" name="q18" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="19">
+          <h2>How often do you have trouble saying "no" to extra work or favors?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q19" value="0" required> Never</label>
+            <label><input type="radio" name="q19" value="1"> Sometimes</label>
+            <label><input type="radio" name="q19" value="2"> Often</label>
+            <label><input type="radio" name="q19" value="3"> Always</label>
+          </div>
+        </div>
+        <div class="question-step hidden" data-step="20">
+          <h2>How often have you wished you could talk to someone who truly understands?</h2>
+          <div class="options-group">
+            <label><input type="radio" name="q20" value="0" required> Never</label>
+            <label><input type="radio" name="q20" value="1"> Sometimes</label>
+            <label><input type="radio" name="q20" value="2"> Often</label>
+            <label><input type="radio" name="q20" value="3"> Always</label>
+          </div>
+        </div>
+
+        <div class="form-controls">
+          <button type="button" id="prev-btn" class="btn-secondary" disabled>Previous</button>
+          <button type="button" id="next-btn" class="btn-primary">Next</button>
+          <button type="submit" id="submit-btn" class="btn-primary hidden">Generate AI Insights</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="results-section" class="results-section hidden">
+    <div class="container card fade-in">
+      <h2>Your Mental Well-being Summary</h2>
+      
+      <div class="status-card slide-up">
+        <div id="risk-badge" class="risk-badge">Low Stress</div>
+        <p id="status-text">Your responses show manageable levels of stress and emotional well-being.</p>
+      </div>
+
+      <div class="ai-box slide-up">
+        <h3>🤖 AI-Generated Coping Strategies</h3>
+        <ul id="ai-recommendations-list"></ul>
+      </div>
+
+      <div class="expert-tips-box slide-up">
+        <h3>✅ Expert-Proven Step-by-Step Advice</h3>
+        <p class="expert-source">Based on guidelines from licensed psychiatrists and psychologists: <br>
+        <em>Dr. Bernardo (Makati Medical Center), Dr. John Michael Reyes (Region 1 Medical Center), Dr. Bautista (ManilaMed), and World Health Organization standards</em></p>
+        <ol class="expert-tips-list">
+          <li><strong>Pause and breathe properly:</strong> Use the 4-7-8 method — inhale 4 seconds, hold 7 seconds, exhale 8 seconds. This lowers stress hormones quickly <em>(Dr. Reyes, R1MC)</em>.</li>
+          <li><strong>Identify what you can control:</strong> Write down your worries. Focus only on what you can change; accept what you cannot <em>(Dr. Bautista, ManilaMed)</em>.</li>
+          <li><strong>Set small, realistic goals:</strong> Break big tasks into 20–30 minute chunks with 5-minute breaks. This prevents burnout <em>(Makati Medical Center Psychiatry)</em>.</li>
+          <li><strong>Protect your rest:</strong> Aim for 7–9 hours of sleep daily. Lack of sleep worsens anxiety and mood swings <em>(Dr. Andres Virrey, Psychologist)</em>.</li>
+          <li><strong>Limit digital overload:</strong> Take a 1-hour break from social media daily. Unfollow accounts that make you feel less worthy <em>(Gabay PH / Mental Health Philippines)</em>.</li>
+          <li><strong>Move your body gently:</strong> Even 10 minutes of walking or stretching releases natural mood-boosting chemicals <em>(Dr. Reyes, R1MC)</em>.</li>
+          <li><strong>Talk without judgment:</strong> Share your feelings with one trusted person. You don’t need advice — just being heard helps a lot <em>(WHO Mental Health Guidelines)</em>.</li>
+          <li><strong>Practice kindness to yourself:</strong> Speak to yourself the same way you would speak to a good friend <em>(Stanford Medicine / CBT principles)</em>.</li>
+          <li><strong>Ask for professional help when needed:</strong> School counselors and psychiatrists are trained to help — seeking support is brave, not weak <em>(Dr. Bernardo, Makati Med)</em>.</li>
+        </ol>
+      </div>
+
+      <div id="assessment-history-box" class="history-box hidden slide-up">
+        <h3>📊 Past Visit History</h3>
+        <p id="history-summary"></p>
+        <ul id="history-list"></ul>
+      </div>
+
+      <div id="support-action-box" class="support-box slide-up">
+        <h3>Need to talk to someone?</h3>
+        <p>Our Sabnahis Guidance Office is always available for safe, confidential support.</p>
+        <div class="emergency-contacts hidden">
+          <p><strong>Immediate Help Hotlines:</strong></p>
+          <p>📞 Hopeline PH: 0917-558-4673 / 2919</p>
+          <p>📞 National Center for Mental Health: 1553</p>
+          <p>📞 St. Martin’s Mission Hospital: +63 43 734-6817</p>
+        </div>
+      </div>
+
+      <div class="evaluation-box slide-up">
+        <p><strong>Was this assessment helpful?</strong></p>
+        <button class="btn-secondary-sm" onclick="alert('Thank you!')">👍 Yes</button>
+        <button class="btn-secondary-sm" onclick="alert('Thank you!')">👎 No</button>
+      </div>
+
+      <button id="restart-btn" class="btn-secondary" style="margin-top: 1.5rem;">Take Assessment Again</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Practical Research 2 — Sablayan National Comprehensive High School</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
